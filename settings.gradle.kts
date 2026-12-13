@@ -12,6 +12,7 @@ pluginManagement {
 plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
+
 dependencyResolutionManagement {
     repositories {
         maven {
@@ -55,8 +56,8 @@ includeBuild("build-logic")
 
 include("worldedit-libs")
 
-// Only the Minecraft version that the SuegoFaults servers run. The sources of the other adapters stay in the repository.
-listOf("26.3").forEach {
+// Only the Minecraft versions that the SuegoFaults servers run. The sources of the other adapters stay in the repository.
+listOf("26.3", "26.4").forEach {
     include("worldedit-bukkit:adapters:adapter-$it")
 }
 
