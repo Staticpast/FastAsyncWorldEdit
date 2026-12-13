@@ -1,0 +1,54 @@
+version: 2
+updates:
+  # GitHub Actions: the workflows pin each action to a commit SHA.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "10:00"
+      timezone: "UTC"
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 2
+    assignees:
+      - "McKenzieJDan"
+    commit-message:
+      prefix: "github"
+      include: "scope"
+
+  # Gradle: the version catalog and the build plugins.
+  - package-ecosystem: "gradle"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "tuesday"
+      time: "09:30"
+      timezone: "UTC"
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    assignees:
+      - "McKenzieJDan"
+    commit-message:
+      prefix: "build"
+      include: "scope"
+    # STATICPAST.md gives the reason for each library that stays at the upstream version.
+    ignore:
+      - dependency-name: "io.papermc.paper:paper-api"
+      - dependency-name: "org.enginehub.piston*"
+      - dependency-name: "com.sk89q.worldguard:*"
+      - dependency-name: "com.gradleup.shadow*"
+      - dependency-name: "com.github.luben:zstd-jni"
+      - dependency-name: "com.google.guava:guava"
+      - dependency-name: "com.google.code.gson:gson"
+      - dependency-name: "it.unimi.dsi:fastutil"
+      - dependency-name: "org.yaml:snakeyaml"
+      - dependency-name: "org.apache.logging.log4j:*"
+    groups:
+      minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
