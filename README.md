@@ -14,21 +14,22 @@ The `staticpast` branch is an upstream release tag with a small set of patches. 
 
 - Each release is a GitHub release with a JAR and its sha256 digest, built from the public source in this repository.
 - When a new Minecraft version or a bug needs a fix before the next upstream release, the fix goes here first. Each such patch is in [STATICPAST.md](STATICPAST.md).
-- It has newer dependencies than the upstream release, where they support the same Java and Minecraft versions.
+- It supports only the Minecraft version that the SuegoFaults servers run. The upstream release supports more versions.
+- It has some newer dependencies than the upstream release.
 - The plugin version stays the upstream release number.
 
 ## Download
 
 Download `FastAsyncWorldEdit-Paper-<version>-staticpast.jar` from the [latest release](https://github.com/Staticpast/FastAsyncWorldEdit/releases/latest), and put it in the `plugins` folder of the server. Do not install WorldEdit as well: FAWE replaces it.
 
-The first line of each release note gives the newest Minecraft version that the release supports, as `Minecraft up to: <version>`.
+The first line of each release note gives the Minecraft version that the release supports, as `Minecraft up to: <version>`.
 
 ## Requirements
 
-- Paper for Minecraft 1.21 or later, up to the version in the release note.
-- Java 21 or later. The Minecraft version can need a newer Java: Minecraft 26.x needs Java 25.
+- Paper for Minecraft 26.3.
+- Java 25.
 
-This repository does not release the Spigot JAR. Use the upstream release for Spigot.
+For another Minecraft version or for Spigot, use the upstream release.
 
 ## Documentation
 

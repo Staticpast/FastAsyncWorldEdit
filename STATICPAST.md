@@ -4,7 +4,8 @@ This fork builds FastAsyncWorldEdit for the SuegoFaults Minecraft servers (https
 
 ## Patches on top of the upstream tag
 
-- Dependencies: lz4-java 1.16.0, Towny 0.103.3.1, PlotSquared 7.6.1, checker-qual 4.5.0, Mockito 5.25.0 and Gradle 9.9.4. Only lz4-java is in the JAR.
+- Dependencies: lz4-java 1.16.0, Towny 0.103.3.1, PlotSquared 7.6.1, checker-qual 4.5.0, Mockito 5.25.0 and Gradle 9.9.4. Only lz4-java is in the JAR, and Paper 26.3 loads its own lz4-java 1.10.1 instead of it.
+- `settings.gradle.kts` builds only the adapter for Minecraft 26.3. The sources of the other adapters stay in the repository. For a new Minecraft version, change this list to the adapter of that version.
 - `README.md` describes this build: an unofficial build, how it differs from upstream, its releases and where to report bugs. It keeps the credits and the licence notice of upstream.
 - No upstream workflows, issue templates, `CODEOWNERS`, Renovate or release drafter configuration. They are for the upstream project. `upload-release-assets.yml` also has no owner check, so it would add a second JAR to each release of this fork.
 - `.github/workflows/build.yml` builds and tests the `staticpast` branch. Each action is pinned to a commit SHA, the token can only read, and the checkout keeps no credentials.
@@ -14,7 +15,7 @@ Keep one commit per patch. Then a rebase drops a patch that upstream already has
 
 ## Libraries that stay at the upstream version
 
-- Piston 0.5.11 and WorldGuard 7.0.17: the newer versions need Java 25. FastAsyncWorldEdit supports Java 21.
+- Piston 0.5.11 and WorldGuard 7.0.17: the newer versions need Java 25. Upstream supports Java 21 and keeps these versions. This build follows upstream, so the command library and the API stay the same.
 - Shadow 9.5.1: version 9.6 needs a change to the relocation rules in the build scripts. It is a build tool and is not in the JAR.
 - zstd-jni 1.4.8-1: upstream keeps this version. FastAsyncWorldEdit uses it only for a compression level above 6.
 - Guava, Gson, fastutil, SnakeYAML, log4j and the Paper API: the server provides them. The versions are those of the oldest supported Minecraft version.

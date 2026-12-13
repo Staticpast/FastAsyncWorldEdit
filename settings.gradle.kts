@@ -55,7 +55,8 @@ includeBuild("build-logic")
 
 include("worldedit-libs")
 
-listOf("1_21", "1_21_4", "1_21_5", "1_21_6", "1_21_9", "1_21_11", "26.1", "26.2", "26.3").forEach {
+// Only the Minecraft version that the SuegoFaults servers run. The sources of the other adapters stay in the repository.
+listOf("26.3").forEach {
     include("worldedit-bukkit:adapters:adapter-$it")
 }
 
