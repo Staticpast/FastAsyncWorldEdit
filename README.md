@@ -1,100 +1,59 @@
-# FastAsyncWorldEdit
-[![Join us on Discord](https://img.shields.io/discord/268444645527126017.svg?label=&logo=discord&logoColor=ffffff&color=7389D8&labelColor=6A7EC2)](https://discord.gg/intellectualsites)
-[![bStats Servers](https://img.shields.io/bstats/servers/1403)](https://bstats.org/plugin/bukkit/FastAsyncWorldEdit/1403)
-[![Crowdin](https://badges.crowdin.net/e/4a5819fae3fd88234a8ea13bfbb072bb/localized.svg)](https://intellectualsites.crowdin.com/fastasyncworldedit)
+[![](https://img.shields.io/github/v/release/Staticpast/FastAsyncWorldEdit?style=flat-square)](https://github.com/Staticpast/FastAsyncWorldEdit/releases/latest)
+[![](https://img.shields.io/github/actions/workflow/status/Staticpast/FastAsyncWorldEdit/build.yml?branch=staticpast&style=flat-square)](https://github.com/Staticpast/FastAsyncWorldEdit/actions/workflows/build.yml)
+[![](https://img.shields.io/badge/license-GPL%203.0-blue?style=flat-square)](LICENSE.txt)
 
-## What is FAWE and why should I use it?
+# FastAsyncWorldEdit (Staticpast build)
 
-FAWE is designed for efficient world editing.
-* Simple to set up and use
-* Extremely configurable
-* Uses minimal CPU/Memory
-* Safe for many players to use
-* Insanely fast when using the slowest mode
+FastAsyncWorldEdit (FAWE) is a fork of WorldEdit for large and fast world edits on Minecraft servers. It processes edits asynchronously, and it supports the WorldEdit commands and API.
 
-FastAsyncWorldEdit is a fork of WorldEdit that has huge speed and memory improvements and considerably more features.  
-If you use other plugins that depend on WorldEdit, simply having FAWE installed will boost their performance.
+This is the Staticpast build of [FastAsyncWorldEdit](https://github.com/IntellectualSites/FastAsyncWorldEdit). Staticpast maintains it for the [SuegoFaults](https://suegofaults.com) servers. It is an unofficial build. IntellectualSites and the FastAsyncWorldEdit team do not make or support it.
 
-## Support
+## How this build differs from upstream
 
-If you have any questions or need help with something, please join our Discord server:
-[![](https://discordapp.com/api/guilds/268444645527126017/widget.png?style=banner2)](https://discord.gg/intellectualsites)
+The `staticpast` branch is an upstream release tag with a small set of patches. [STATICPAST.md](STATICPAST.md) lists each patch and why it exists. The main changes:
 
-## Downloads
+- Each release is a GitHub release with a JAR and its sha256 digest, built from the public source in this repository.
+- When a new Minecraft version or a bug needs a fix before the next upstream release, the fix goes here first. Each such patch is in [STATICPAST.md](STATICPAST.md).
+- It supports only the Minecraft version that the SuegoFaults servers run. The upstream release supports more versions.
+- It has some newer dependencies than the upstream release.
+- The plugin version stays the upstream release number.
 
-Releases are available either on Modrinth or on CurseForge.
-- [Modrinth](https://modrinth.com/plugin/fastasyncworldedit/)
-- [CurseForge](https://dev.bukkit.org/projects/fawe)
+## Download
 
-### Experimental Builds
-- [Jenkins](https://ci.athion.net/job/FastAsyncWorldEdit/)
+Download `FastAsyncWorldEdit-Paper-<version>-staticpast.jar` from the [latest release](https://github.com/Staticpast/FastAsyncWorldEdit/releases/latest), and put it in the `plugins` folder of the server. Do not install WorldEdit as well: FAWE replaces it.
 
-## Features
+The first line of each release note gives the Minecraft version that the release supports, as `Minecraft up to: <version>`.
 
-* Over 200 Commands
-* Style and translate messages and commands
-* (No setup required) Clipboard web integration (Clipboard)
-* Unlimited `//undo`, per-world history, instant lookups/rollback, and cross-server clipboards
-* Advanced per-player limits (entity, tiles, memory, changes, iterations, regions, inventory)
-* Visualization, targeting modes/masks, and scroll actions
-* Adds lots of powerful new //brushes and //tools.
-* Adds a lot more mask functionality. (new mask syntax, patterns, expressions, source masks)
-* Adds a lot more pattern functionality. (a lot of new pattern syntax and patterns)
-* Adds edit transforms (apply transforms to a source, e.g., on //paste)
-* Adds support for new formats (e.g. Structure Blocks)
-* Instant copying of arbitrary size with `//lazycopy`
-* Auto repair partially corrupt schematic files
-* Biome mixing, in-game world painting, dynamic view distance, vanilla CUI, off-axis rotation, image importing, cave generation,
-  multi-clipboards, interactive messages, schematic visualization, lag prevention, persistent brushes, and A LOT MORE
+## Requirements
 
-### Performance
+- Paper for Minecraft 26.3.
+- Java 25.
 
-There are several placement modes, each supporting higher throughput than the previous. All editing is processed
-asynchronously, with
-certain tasks being broken up on the main thread. The default mode is chunk placement.
-* Blocks (Bukkit-API) - Only used if chunk placement isn't supported. Still faster than any other plugin on Spigot.
-* Chunks (NMS) - Places entire chunk sections
-* World (CFI) - Used to generate new worlds/regions
-
-### Protection Plugins
-
-The following plugins are supported with Bukkit:
-* [WorldGuard](https://dev.bukkit.org/projects/worldguard)
-* [PlotSquared](https://www.spigotmc.org/resources/77506/)
-
-### Logging and Rollback
-
-By default you can use `//inspect` and `//history rollback` to search and restore changes. To reduce disk usage, increase the
-compression level and buffer size. To bypass logging, use `//fast`.
-
-### Developer API
-
-FAWE maintains API compatibility with WorldEdit, so you can use the normal WorldEdit API asynchronously.
-FAWE also has some asynchronous wrappers for the Bukkit API.
-The wiki has examples for various things like reading NBT, modifying world files, pasting schematics, splitting up tasks, lighting, etc.
-If you need help with anything, hop on [Discord](https://discord.gg/intellectualsites).
+For another Minecraft version or for Spigot, use the upstream release.
 
 ## Documentation
 
-* [Wiki](https://intellectualsites.github.io/fastasyncworldedit-documentation/)
-* [Javadocs](https://intellectualsites.github.io/fastasyncworldedit-javadocs/)
+The upstream documentation applies to this build:
 
-## Contributing
+- [Wiki](https://intellectualsites.github.io/fastasyncworldedit-documentation/)
+- [Javadocs](https://intellectualsites.github.io/fastasyncworldedit-javadocs/)
 
-Want to add new features to FastAsyncWorldEdit or fix bugs yourself? You can get the game running, with FastAsyncWorldEdit, from the code here:
+The API is the API of the upstream release of the same version. A plugin that uses the API can compile against the upstream artifacts.
 
-For additional information about compiling FastAsyncWorldEdit, read the [compiling documentation](https://github.com/IntellectualSites/FastAsyncWorldEdit/blob/main/COMPILING.adoc).
+## Bug reports
 
-## Special thanks
+Report a problem with this build in the [issues of this repository](https://github.com/Staticpast/FastAsyncWorldEdit/issues). Do not report it to upstream. If the problem is also in the upstream release, report it to [IntellectualSites/FastAsyncWorldEdit](https://github.com/IntellectualSites/FastAsyncWorldEdit/issues).
 
+## Build
 
-[![JetBrains logo.](https://resources.jetbrains.com/storage/products/company/brand/logos/jetbrains.svg)](https://jb.gg/OpenSource)
-<br>
-The creators of IntelliJ IDEA support us with their Open Source Licenses.
+```bash
+./gradlew :worldedit-bukkit:shadowJar
+```
 
-<a href="https://yourkit.com/"><img src="https://www.yourkit.com/images/yklogo.png" width="200">
-</a>
+The build needs JDK 25. The JAR is `worldedit-bukkit/build/libs/FastAsyncWorldEdit-Paper-<version>.jar`. [STATICPAST.md](STATICPAST.md) describes how to follow upstream and how to make a release.
 
-Thank you to YourKit for supporting our product by providing us with their innovative and intelligent tools
-for monitoring and profiling Java and .NET applications.
-YourKit is the creator of [YourKit Java Profiler](https://www.yourkit.com/java/profiler/), [YourKit .NET Profiler](https://www.yourkit.com/.net/profiler/), and [YourKit YouMonitor](https://www.yourkit.com/youmonitor/).
+## Credits and licence
+
+FastAsyncWorldEdit is by Empire92, MattBDev, IronApollo, dordsor21, NotMyFault, SirYwell and the FastAsyncWorldEdit contributors. It is based on [WorldEdit](https://github.com/EngineHub/WorldEdit) by sk89q, EngineHub and the WorldEdit contributors. To support the original project, see [IntellectualSites on GitHub](https://github.com/IntellectualSites).
+
+FastAsyncWorldEdit is under the [GNU General Public License version 3](LICENSE.txt). [NOTICE.txt](NOTICE.txt) lists the code it uses from other projects. This build is a modified version. [STATICPAST.md](STATICPAST.md) and the commit history document the changes, and the source of each release is public in this repository.
