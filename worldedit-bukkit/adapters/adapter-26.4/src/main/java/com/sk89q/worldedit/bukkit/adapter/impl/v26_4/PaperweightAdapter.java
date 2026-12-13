@@ -233,8 +233,7 @@ public final class PaperweightAdapter implements BukkitImplAdapter<Tag> {
         var unused = CraftServer.class.cast(Bukkit.getServer());
 
         int dataVersion = SharedConstants.getCurrentVersion().dataVersion().version();
-        // TODO Fix for actual release (not rc-2)
-        if (dataVersion < Constants.DATA_VERSION_MC_26_4) {
+        if (dataVersion != Constants.DATA_VERSION_MC_26_4) {
             if (dataVersion <= Constants.DATA_VERSION_MC_26_3) {
                 throw new RuntimeException("Force prevent this loading on <=26.3");
             }
@@ -429,7 +428,7 @@ public final class PaperweightAdapter implements BukkitImplAdapter<Tag> {
         final ServerLevel handle = craftWorld.getHandle();
         LevelChunk chunk = handle.getChunk(x >> 4, z >> 4);
 
-        return biomeTypeFromNMSCache.computeIfAbsent(chunk.getBiome(x >> 2, y >> 2, z >> 2), b -> BiomeType.REGISTRY.get(b.unwrapKey().orElseThrow().identifier().toString()));
+        return biomeTypeFromNMSCache.computeIfAbsent(chunk.getBiome(x, y, z), b -> BiomeType.REGISTRY.get(b.unwrapKey().orElseThrow().identifier().toString()));
     }
 
     @Override
@@ -446,7 +445,7 @@ public final class PaperweightAdapter implements BukkitImplAdapter<Tag> {
         LevelChunk chunk = handle.getChunk(x >> 4, z >> 4);
         var biomeArray = (PalettedContainer<Holder<Biome>>) chunk.getSection(chunk.getSectionIndex(y)).getBiomes();
         biomeArray.getAndSetUnchecked(
-                (x >> 2) & 3, (y >> 2) & 3, (z >> 2) & 3,
+                x & 15, y & 15, z & 15,
                 biomeTypeToNMSCache.computeIfAbsent(biome, b -> craftWorld.getHandle().registryAccess().lookup(Registries.BIOME)
                         .orElseThrow()
                         .getOrThrow(ResourceKey.create(Registries.BIOME, Identifier.parse(b.id()))))

@@ -162,7 +162,7 @@ public class PaperweightGetBlocks extends AbstractBukkitGetBlocks<ServerLevel, L
     @Override
     public BiomeType getBiomeType(int x, int y, int z) {
         LevelChunkSection section = getSections(false)[(y >> 4) - getMinSectionPosition()];
-        Holder<Biome> biomes = section.getBiome(x >> 2, (y & 15) >> 2, z >> 2);
+        Holder<Biome> biomes = section.getBiome(x & 15, y & 15, z & 15);
         return PaperweightPlatformAdapter.adapt(biomes, serverLevel);
     }
 
@@ -981,10 +981,11 @@ public class PaperweightGetBlocks extends AbstractBukkitGetBlocks<ServerLevel, L
             return null;
         }
         PalettedContainer<Holder<Biome>> biomeData = data.recreate();
-        for (int y = 0, index = 0; y < 4; y++) {
-            for (int z = 0; z < 4; z++) {
-                for (int x = 0; x < 4; x++, index++) {
-                    BiomeType biomeType = sectionBiomes[index];
+        // Minecraft 26.4 stores a biome for each block. The set stores one for each 4x4x4 cube.
+        for (int y = 0; y < 16; y++) {
+            for (int z = 0; z < 16; z++) {
+                for (int x = 0; x < 16; x++) {
+                    BiomeType biomeType = sectionBiomes[PaperweightPlatformAdapter.biomeCubeIndex(x, y, z)];
                     if (biomeType == null) {
                         biomeData.set(x, y, z, data.get(x, y, z));
                     } else {

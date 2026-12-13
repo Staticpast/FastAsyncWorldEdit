@@ -66,10 +66,8 @@ import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
-import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
-import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Semaphore;
@@ -502,6 +500,13 @@ public final class PaperweightPlatformAdapter extends NMSAdapter {
     }
 
     /**
+     * The index of the 4x4x4 cube of a block in the biomes of an {@link com.fastasyncworldedit.core.queue.IChunkSet} section.
+     */
+    static int biomeCubeIndex(int x, int y, int z) {
+        return (y >> 2) << 4 | (z >> 2) << 2 | x >> 2;
+    }
+
+    /**
      * Create a new {@link PalettedContainer<Biome>}. Should only be used if no biome container existed beforehand.
      */
     public static PalettedContainer<Holder<Biome>> getBiomePalettedContainer(
@@ -512,53 +517,15 @@ public final class PaperweightPlatformAdapter extends NMSAdapter {
             return null;
         }
         BukkitImplAdapter<?> adapter = WorldEditPlugin.getInstance().getBukkitImplAdapter();
-        // Don't stream this as typically will see 1-4 biomes; stream overhead is large for the small length
-        final List<Holder<Biome>> palette = new ArrayList<>();
-        for (BiomeType biomeType : new LinkedList<>(Set.of(biomes))) {
-            if (biomeType == null) {
-                palette.add(biomeRegistry.byId(adapter.getInternalBiomeId(BiomeTypes.PLAINS)));
-                continue;
-            }
-            palette.add(biomeRegistry.byId(adapter.getInternalBiomeId(biomeType)));
-        }
-        int biomeCount = palette.size();
-        int bitsPerEntry = MathMan.log2nlz(biomeCount - 1);
-
-        if (bitsPerEntry > 3) {
-            bitsPerEntry = MathMan.log2nlz(biomeRegistry.size() - 1);
-        }
-
-        int bitsPerEntryNonZero = Math.max(bitsPerEntry, 1); // We do want to use zero sometimes
-        final int arrayLength = MathMan.longArrayLength(bitsPerEntryNonZero, 64);
-
-        var strategy = Strategy.createForBiomes(biomeRegistry);
-        var packedData = new PalettedContainerRO.PackedData<>(
-                palette, Optional.of(LongStream.of(new long[arrayLength])), bitsPerEntry
+        PalettedContainer<Holder<Biome>> biomePalettedContainer = new PalettedContainer<>(
+                biomeRegistry.byIdOrThrow(adapter.getInternalBiomeId(BiomeTypes.PLAINS)),
+                Strategy.createForBiomes(biomeRegistry)
         );
-        DataResult<PalettedContainer<Holder<Biome>>> result;
-        if (PaperSupport.isPaper()) {
-            result = PalettedContainer.unpack(
-                    strategy,
-                    packedData,
-                    biomeRegistry.byIdOrThrow(adapter.getInternalBiomeId(BiomeTypes.PLAINS)),
-                    null
-            );
-        } else {
-            try {
-                //noinspection unchecked
-                result = (DataResult<PalettedContainer<Holder<Biome>>>)
-                    palettedContainerUnpackSpigot.invokeExact(strategy, packedData);
-            } catch (Throwable e) {
-                throw new RuntimeException("Failed to create biome palette for Spigot", e);
-            }
-        }
-        var biomePalettedContainer = result.getOrThrow();
 
-        int index = 0;
-        for (int y = 0; y < 4; y++) {
-            for (int z = 0; z < 4; z++) {
-                for (int x = 0; x < 4; x++, index++) {
-                    BiomeType biomeType = biomes[index];
+        for (int y = 0; y < 16; y++) {
+            for (int z = 0; z < 16; z++) {
+                for (int x = 0; x < 16; x++) {
+                    BiomeType biomeType = biomes[biomeCubeIndex(x, y, z)];
                     if (biomeType == null) {
                         continue;
                     }

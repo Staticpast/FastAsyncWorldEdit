@@ -155,7 +155,7 @@ public class PaperweightGetBlocks_Copy implements IChunkGet {
 
     @Override
     public BiomeType getBiomeType(int x, int y, int z) {
-        Holder<Biome> biome = biomes[(y >> 4) - getMinSectionPosition()][(y & 12) << 2 | (z & 12) | (x & 12) >> 2];
+        Holder<Biome> biome = biomes[(y >> 4) - getMinSectionPosition()][(y & 15) << 8 | (z & 15) << 4 | (x & 15)];
         return PaperweightPlatformAdapter.adapt(biome, serverLevel);
     }
 
@@ -187,16 +187,16 @@ public class PaperweightGetBlocks_Copy implements IChunkGet {
             biomes = new Holder[getSectionCount()][];
         }
         if (biomes[layer] == null) {
-            biomes[layer] = new Holder[64];
+            biomes[layer] = new Holder[4096];
         }
         if (biomeData instanceof PalettedContainer<Holder<Biome>> palettedContainer) {
             if (PaperSupport.isPaper()) {
-                for (int i = 0; i < 64; i++) {
+                for (int i = 0; i < 4096; i++) {
                     biomes[layer][i] = palettedContainer.get(i); // Only public on paper
                 }
             } else {
                 try {
-                    for (int i = 0; i < 64; i++) {
+                    for (int i = 0; i < 4096; i++) {
                         biomes[layer][i] =
                             (Holder<Biome>) PaperweightPlatformAdapter.PALETTED_CONTAINER_GET.invoke(palettedContainer, i);
                     }
