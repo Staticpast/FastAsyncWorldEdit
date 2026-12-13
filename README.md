@@ -26,7 +26,7 @@ The first line of each release note gives the Minecraft version that the release
 
 ## Requirements
 
-- Paper for Minecraft 26.3 or 26.4.
+- Paper for Minecraft 26.4.
 - Java 25.
 
 For another Minecraft version or for Spigot, use the upstream release.

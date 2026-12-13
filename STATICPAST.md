@@ -5,7 +5,7 @@ This fork builds FastAsyncWorldEdit for the SuegoFaults Minecraft servers (https
 ## Patches on top of the upstream tag
 
 - Dependencies: lz4-java 1.16.0, Towny 0.103.3.1, PlotSquared 7.6.1, checker-qual 4.5.0, Mockito 5.25.0 and Gradle 9.9.4. Only lz4-java is in the JAR, and Paper 26.3 loads its own lz4-java 1.10.1 instead of it.
-- `settings.gradle.kts` builds only the adapters for Minecraft 26.3 and 26.4. The sources of the other adapters stay in the repository. For a new Minecraft version, add its adapter to this list. Remove an old adapter only when no SuegoFaults server runs that version: SuegoFaults installs the newest release on every server whose version is at or below the "up to" version.
+- `settings.gradle.kts` builds only the adapter for Minecraft 26.4. The sources of the other adapters stay in the repository. For a new Minecraft version, change this list to the adapter of that version. Publish that release only when the servers move to the new version: SuegoFaults installs the newest release on every server whose version is at or below the "up to" version.
 - Minecraft 26.4: the adapter of upstream pull request 3761, which is not merged. Drop it when the base tag has a 26.4 adapter.
 - Minecraft 26.4 stores a biome for each block, not for each 4x4x4 cube. The upstream adapter still reads and writes 64 biomes for each section, so a biome edit loses the other biomes of the section. This fork reads and writes all 4096. Before you drop this patch, check that the upstream adapter does too.
   - FastAsyncWorldEdit itself still works in 4x4x4 cubes. A biome edit, an undo, a copy or a schematic gives each cube one biome, as on 26.3.
