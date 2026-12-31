@@ -38,7 +38,6 @@ updates:
       - dependency-name: "io.papermc.paper:paper-api"
       - dependency-name: "org.enginehub.piston*"
       - dependency-name: "com.sk89q.worldguard:*"
-      - dependency-name: "com.gradleup.shadow*"
       - dependency-name: "com.github.luben:zstd-jni"
       - dependency-name: "com.google.guava:guava"
       - dependency-name: "com.google.code.gson:gson"
